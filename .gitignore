@@ -26,3 +26,13 @@ Thumbs.db
 # Claude Code personal overrides (do not commit)
 .claude/settings.local.json
 CLAUDE.local.md
+# Runtime / downloaded components
+runtime_python/
+engine_ffmpeg/
+ai_libraries/
+ai_libraries_gpu/
+ai_models/
+output/
+.env
+.env.*
+!.env.example

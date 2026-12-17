@@ -1,6 +1,5 @@
 import os
 import shutil
-import ssl
 import subprocess
 import threading
 import urllib.request
@@ -9,6 +8,8 @@ from pathlib import Path
 from tkinter import messagebox
 import tkinter as tk
 from typing import Callable
+
+from services.download_integrity import safe_extract_zip, verified_ssl_context
 
 
 class EnvironmentService:
@@ -300,7 +301,7 @@ except Exception as e:
             except Exception:
                 pass
 
-        ssl_context = ssl._create_unverified_context()
+        ssl_context = verified_ssl_context()
         opener = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ssl_context))
         opener.addheaders = [("User-agent", "Mozilla/5.0")]
         urllib.request.install_opener(opener)
@@ -322,8 +323,7 @@ except Exception as e:
                     continue
 
                 self.log("📦 正在解壓縮 Python...")
-                with zipfile.ZipFile(str(zip_path), "r") as zip_ref:
-                    zip_ref.extractall(str(self.py_dir))
+                safe_extract_zip(zip_path, self.py_dir)
 
                 self.fix_python_pth()
                 zip_path.unlink(missing_ok=True)
@@ -365,7 +365,7 @@ except Exception as e:
         for attempt, url in enumerate([primary_url, fallback_url], 1):
             try:
                 self.log(f"🚀 正在連線至下載伺服器 (來源 {attempt}/2)...")
-                ssl_context = ssl._create_unverified_context()
+                ssl_context = verified_ssl_context()
                 self._last_log_percent = -1
                 opener = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ssl_context))
                 opener.addheaders = [("User-agent", "Mozilla/5.0")]
