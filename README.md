@@ -68,3 +68,22 @@ dist/VocalForgeKTVStudio.exe
 - [docs/FUNCTION_OVERVIEW.md](docs/FUNCTION_OVERVIEW.md) — 功能流程與服務架構說明
 - [docs/CHANGELOG.md](docs/CHANGELOG.md) — 版本記錄
 - [docs/TODO.md](docs/TODO.md) — 未實作項目追蹤
+
+## 安全注意事項
+
+首次執行會下載 Python embed、FFmpeg 與 pip 並執行；下載走 HTTPS 並啟用 TLS 憑證驗證，解壓縮拒絕 zip-slip 路徑。FFmpeg／get-pip.py 為上游滾動版本、未釘選 SHA-256，請在可信網路下初始化。下載 YouTube 內容請遵守其服務條款與著作權法。漏洞回報見 [SECURITY.md](SECURITY.md)。
+
+## 測試
+
+```powershell
+py -m pip install pytest
+py -m pytest tests -q
+```
+
+## 授權
+
+MIT，見 [LICENSE](LICENSE)。第三方元件（FFmpeg、yt-dlp、audio-separator 等）依各自授權。
+
+## English summary
+
+VocalForge KTV Studio is a Windows desktop tool that downloads YouTube media, separates vocals/accompaniment with AI models, and builds KTV sing-along videos (MKV/MP4, optional SRT/CC subtitles). It bootstraps a portable Python + FFmpeg runtime on first run; downloads use verified HTTPS. Run with `py vocalforge_ktv_studio.py` on Windows 10/11. MIT licensed.
